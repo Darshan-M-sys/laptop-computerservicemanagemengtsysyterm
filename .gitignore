@@ -1,0 +1,25 @@
+# Python bytecode
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual environment
+venv/
+env/
+ENV/
+node_modules
+
+# Flask uploads / instance folders
+instance/
+*.sqlite3
+/static/uploads/
+
+# VSCode / IDE settings
+.vscode/
+.idea/
+
+# MacOS
+.DS_Store
+
+# Logs
+*.log

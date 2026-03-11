@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="shortcut icon" href="{{url_for('static',filename='images/logo.png')}}">
+<link href="{{url_for('static',filename='css/output.css')}}" rel="stylesheet">
+<title>Laptop & Computer Service Management System</title>
+</head>
+<body >
+<header class="fixed top-0 w-full z-40 md:px-5 bg-white border border-b"> 
+  <div class="flex justify-between items-center "> 
+    <div class="w-[100px] flex items-center ">
+       <img src="{{url_for('static',filename='images/logo.png')}}" alt="logo">
+        <div> 
+          <p class="font-[800] text-xl"><span class="bg-gradient-to-t italic from-blue-900 to-blue-600 bg-clip-text text-transparent">Laptop</span><span class="bg-gradient-to-b italic from-orange-300 to-orange-700 bg-clip-text text-transparent">Care</span></p> 
+          <p class="text-blue-900 text-center font-['arial'] uppercase text-[5px] font-semibold">Service Management System</p>
+         </div> </div>
+         <nav class="flex jsutify-between gap-7 border rounded-3xl text-lg font-semibold p-2 bg-black/10 px-10">
+           <p class="relative after:content-[''] after:w-0 after:h-[4px] after:left-0 after:z-40 after:bg-blue-500 after:absolute after:top-[25px] after:transition-all after:duration-300 after:rounded-xl after:hover:w-full ">Home</p>
+            <p class="relative cursor-pointer after:content-[''] after:w-0 after:h-[4px] after:left-0 after:z-40 after:bg-blue-500 after:absolute after:top-[25px] after:transition-all after:duration-300 after:rounded-xl after:hover:w-full " >About</p>
+             <p class="relative cursor-pointer after:content-[''] after:w-0 after:h-[4px] after:left-0 after:z-40 after:bg-blue-500 after:absolute after:top-[25px] after:transition-all after:duration-300 after:rounded-xl after:hover:w-full " >Service</p>
+              <p class="relative cursor-pointer after:content-[''] after:w-0 after:h-[4px] after:left-0 after:z-40 after:bg-blue-500 after:absolute after:top-[25px] after:transition-all after:duration-300 after:rounded-xl after:hover:w-full ">contact</p>
+               <p class="relative cursor-pointer after:content-[''] after:w-0 after:h-[4px] after:left-0 after:z-40 after:bg-blue-500 after:absolute after:top-[25px] after:transition-all after:duration-300 after:rounded-xl after:hover:w-full " >Offers</p> 
+              </nav>
+               <div> 
+                <button class="bg-gradient-to-r border from-blue-500 to-blue-600 p-1 md:text-xl px-4 text-white font-semibold rounded-3xl transition-all duration-300 hover:scale-110 hover:bg-gradient-to-l hover:from-blue-400 hover:to-blue-600">
+                  <a href="{{url_for('login')}}">Login </a></button> 
+              </div>
+             </div> 
+            </header>
+
+<div class="bg-white ">
+  
+{% block content %}{% endblock %}
+</div>
+
+
+</body>
+</html>
