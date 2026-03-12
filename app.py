@@ -1,5 +1,8 @@
 from flask import Flask, render_template,request,redirect,url_for,session
+<<<<<<< HEAD
 from datetime import datetime
+=======
+>>>>>>> 2f77ec3a388754991ef6ccbd24739c62c564b47e
 from bson.objectid import ObjectId
 from werkzeug.security import generate_password_hash,check_password_hash
 from werkzeug.utils import secure_filename
@@ -58,7 +61,11 @@ def register():
      address=request.form.get('address')
      password=request.form.get('password')
      hashPass=generate_password_hash(password)
+<<<<<<< HEAD
      data={ "name":name,"email":email,"phone":phone,"address":address,"password":hashPass,'role':'customer','createdAt':datetime.utcnow()}
+=======
+     data={ "name":name,"email":email,"phone":phone,"address":address,"password":hashPass}
+>>>>>>> 2f77ec3a388754991ef6ccbd24739c62c564b47e
      print(data)
      existing_user=collection.find_one({'email':email})
      if existing_user:
@@ -74,9 +81,16 @@ def requestIssue():
     if not userId :
        return redirect(url_for("login"))
     if request.method=="POST":
+<<<<<<< HEAD
         user_data=collection.find_one({'_id':ObjectId(userId)})
         count=requestCreate.count_documents({})
         ticketId=f'LCRSCN{count+1}'
+=======
+       
+        user_data=collection.find_one({'_id':ObjectId(userId)})
+        count=requestCreate.count_documents({})
+        ticketId=f'ABC {count+1}'
+>>>>>>> 2f77ec3a388754991ef6ccbd24739c62c564b47e
         device_type=request.form.get('device_type')
         brand=request.form.get("brand")
         model=request.form.get('model')
@@ -84,13 +98,23 @@ def requestIssue():
         description=request.form.get('description')
         service_type=request.form.get("service_type")
         images=request.files.getlist('images')
+<<<<<<< HEAD
         image_list = []
+=======
+        
+        image_list = []
+
+       
+    
+       
+>>>>>>> 2f77ec3a388754991ef6ccbd24739c62c564b47e
         for image in images:
          if image and image.filename != "":
              ext = os.path.splitext(image.filename) [1]  # keep file extension
              filename = f"{uuid.uuid4().hex}{ext}"     # unique filename
              image.save(os.path.join(app.config["UPLOAD_FOLDER"], filename))
              image_list.append(filename)
+<<<<<<< HEAD
 
         data = {'name':user_data['name'],
                 'userId':user_data['_id'],
@@ -165,5 +189,20 @@ def admin_profile():
         return render_template('adminProfile.html',admin=userData)
      else:
          return redirect(url_for('login'))
+=======
+        
+        data = {'name':user_data['name'],'email':user_data['email'],'phone':user_data['phone'],'address':user_data['address'],'ticketId':ticketId,"device_type":device_type,'model':model,'brand':brand,'issue_category':issue_category,'description':description,'service_type':service_type,'images':image_list,
+            'status':"pending"}
+        
+        requestCreate.insert_one(data)
+        return redirect(url_for("dashboard"))
+    return render_template('create-request.html')
+
+@app.route("/customer/dashboard")
+def dashboard():
+    userId=session.get('user_id')
+    data=collection.find_one({"_id":ObjectId(userId)})
+    return render_template('customerDashboard.html')
+>>>>>>> 2f77ec3a388754991ef6ccbd24739c62c564b47e
 if __name__ == "__main__":
     app.run(debug=True,port='8000')

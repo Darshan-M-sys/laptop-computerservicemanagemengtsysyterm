@@ -1,6 +1,7 @@
 {% extends "base.html" %}
 {% block content %}
 
+<<<<<<< HEAD
 <div class="flex justify-center items-center min-h-screen bg-gray-100">
 
 <div class="bg-white shadow-xl   mt-[80px] rounded-xl w-full max-w-2xl ">
@@ -14,6 +15,21 @@ Create Service Request
 
 <!-- Device Type -->
 <div >
+=======
+<div class="flex justify-center mt-[55px] items-center min-h-screen bg-gray-100">
+
+<div class="bg-white shadow-xl rounded-xl w-full max-w-2xl p-8">
+<div class="border-b border-blue-500">
+<h2 class="text-2xl font-bold mb-6 text-center">
+Create Service Request
+</h2>
+<p class="p-2 text-sm">Describe the issue you are facing with your laptop or computer. Include details such as the problem, when it started, any error messages, and whether the device was damaged or dropped.</p>
+</div>
+<form method="POST" enctype="multipart/form-data" class="space-y-6">
+
+<!-- Device Type -->
+<div>
+>>>>>>> 2f77ec3a388754991ef6ccbd24739c62c564b47e
 <label class="block text-gray-600 mb-1">Device Type</label>
 <select name="device_type" required class="w-full border p-2 rounded">
 <option value="">Select Device</option>
