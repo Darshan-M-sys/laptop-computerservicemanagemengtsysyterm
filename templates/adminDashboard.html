@@ -1,0 +1,194 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="flex min-h-screen mt-[66px] bg-gray-100">
+<!-- Sidebar -->
+ <div class="w-64 bg-blue-700 text-white hidden md:block p-6">
+    <h2 class="text-2xl font-bold mb-8">Admin Portal</h2>
+
+    <ul class="space-y-4">
+      <li><a href="#" class="block hover:bg-blue-600 p-2 rounded">Dashboard</a></li>
+    <ul class="space-y-4">
+      <li><a href="#" class="block hover:bg-blue-600 p-2 rounded">Service Requests</a></li>
+      <li><a href="{{url_for('admin_profile')}}" class="block hover:bg-blue-600 p-2 rounded">Profile</a></li>
+      <li>
+      <li><a href="{{url_for('log_out')}}" class="block hover:bg-red-500 p-2 rounded">Logout</a></li>
+    </ul>
+  </div>
+
+
+<!-- Main Content -->
+<div class="flex-1 p-8">
+  <div>
+<p class="mt-3  md:text-5xl pb-4 font-bold">
+        <span class="bg-gradient-to-t italic from-blue-900 to-blue-600 bg-clip-text text-transparent">Welcome</span> 
+     
+        <span class="bg-gradient-to-b italic from-orange-300 to-orange-700 bg-clip-text text-transparent">{{session.name}}</span>
+      </p>
+</div>
+  <div class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-8">
+
+<!-- Total Requests -->
+<div class="bg-gradient-to-r text-white from-blue-500 to-blue-400 shadow rounded-lg p-6 hover:shadow-xl  hover:shadow-blue-500 trandition-shadow duration-300">
+<h2 class="text-white font-[600]">Total Requests</h2>
+<p class="text-3xl font-bold text-white">
+{{total_requests}}
+</p>
+</div>
+
+<!-- Pending Requests -->
+<div class="bg-gradient-to-r from-pink-500 to-pink-400 shadow rounded-lg p-6 hover:shadow-xl  hover:shadow-pink-500 trandition-shadow duration-300">
+<h2 class="text-white font-[600]">Pending</h2>
+<p class="text-3xl font-bold text-white">
+{{pendingRequests}}
+</p>
+</div>
+
+<!-- Completed -->
+<div class="bg-gradient-to-r from-purple-500 to-purple-600 shadow rounded-lg p-6 hover:shadow-xl  hover:shadow-purple-500 trandition-shadow duration-300">
+<h2 class="text-white font-[600]">Completed</h2>
+<p class="text-3xl font-bold  text-white">
+{{completedRequests}}
+</p>
+</div>
+
+<!-- Total Users -->
+<div class="bg-gradient-to-r from-green-500  to-green-400  shadow rounded-lg  hover:shadow-xl  hover:shadow-green-500 trandition-shadow duration-300 p-6">
+<h2 class="text-white font-[600]">Users</h2>
+<p class="text-3xl font-bold text-white">
+{{total_users}}
+</p>
+</div>
+</div>
+
+<h1 class="text-3xl font-bold mb-6">
+Service Requests
+</h1>
+
+
+<table class="w-full bg-white shadow rounded-lg overflow-hidden">
+
+<thead class="bg-gray-200">
+<tr>
+
+<th class="p-3 text-left">Customer</th>
+<th class="p-3 text-left">Device</th>
+<th class="p-3 text-left">Problem</th>
+<th class="p-3 text-left">Status</th>
+<th class="p-3 text-left">Action</th>
+
+</tr>
+</thead>
+
+<tbody>
+
+{% for req in requests %}
+
+<tr class="border-b">
+
+<td class="p-3">
+{{req.name}}
+</td>
+
+<td class="p-3">
+{{req.device_type}}
+</td>
+
+<td class="p-3">
+{{req.issue_category}}
+</td>
+
+<td class="p-3">
+
+{% if req.status %}
+<span class="text-green-600">
+{{req.status}}
+</span>
+{% else %}
+<span class="text-yellow-600">
+Pending
+</span>
+{% endif %}
+
+</td>
+
+<td class="p-3 space-x-2">
+
+<a href="{{url_for('request_detailed',id=req._id)}}"
+class="bg-blue-500 text-white px-3 py-1 rounded">
+View
+</a>
+
+<a href="{{url_for('delete_request_admin',id=req._id)}}"
+class="bg-red-500 text-white px-3 py-1 rounded">
+Delete
+</a>
+
+</td>
+
+</tr>
+
+{% endfor %}
+
+</tbody>
+
+</table>
+
+
+<div id="#name" class="p-8">
+
+<h1 class="text-3xl font-bold mb-6">
+Users List
+</h1>
+
+<table class="w-full bg-white shadow rounded-lg">
+
+<thead class="bg-gray-200">
+
+<tr>
+<th class="p-3 text-left">Name</th>
+<th class="p-3 text-left">Email</th>
+<th class="p-3 text-left">Phone</th>
+<th class="p-3 text-left">Address</th>
+</tr>
+
+</thead>
+
+<tbody>
+
+{% for user in users %}
+
+<tr class="border-b">
+
+<td class="p-3">
+{{user.name}}
+</td>
+
+<td class="p-3">
+{{user.email}}
+</td>
+
+<td class="p-3">
+{{user.phone}}
+</td>
+
+<td class="p-3">
+{{user.address}}
+</td>
+
+</tr>
+
+{% endfor %}
+
+</tbody>
+
+</table>
+
+</div>
+
+
+
+</div>
+
+{% endblock %}

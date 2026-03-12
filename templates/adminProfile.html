@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="flex justify-center items-center min-h-screen bg-gray-100">
+
+<div class="bg-white shadow-xl rounded-xl w-full max-w-lg p-8">
+
+<div class="flex flex-col items-center">
+
+<img 
+src="{{url_for('static',filename='images/admin.png')}}"
+class="w-28 h-28 rounded-full border mb-4">
+
+<h2 class="text-2xl font-bold">
+{{admin.name}}
+</h2>
+
+<p class="text-gray-500">
+Administrator
+</p>
+
+</div>
+
+<div class="mt-6 space-y-4">
+
+<div>
+<label class="text-gray-500">Email</label>
+<p class="font-semibold">
+{{admin.email}}
+</p>
+</div>
+
+<div>
+<label class="text-gray-500">Phone</label>
+<p class="font-semibold">
+{{admin.phone}}
+</p>
+</div>
+
+<div>
+<label class="text-gray-500">Address</label>
+<p class="font-semibold">
+{{admin.address}}
+</p>
+</div>
+
+</div>
+
+<div class="flex justify-between mt-6">
+
+<a href="/admin/edit-profile"
+class="bg-blue-500 text-white px-4 py-2 rounded">
+Edit Profile
+</a>
+
+<a href="/logout"
+class="bg-red-500 text-white px-4 py-2 rounded">
+Logout
+</a>
+
+</div>
+
+</div>
+
+</div>
+
+{% endblock %}

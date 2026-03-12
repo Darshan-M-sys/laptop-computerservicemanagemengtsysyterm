@@ -1,0 +1,78 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="flex justify-center mt-10">
+
+<div class="bg-white shadow-xl rounded-xl w-full max-w-2xl p-8">
+
+<h2 class="text-2xl font-bold text-center mb-6">
+Customer Profile
+</h2>
+
+<!-- Profile Info -->
+
+<div class="grid grid-cols-2 gap-6">
+
+<div>
+<p class="text-gray-500">Name</p>
+<p class="font-semibold">{{user.name}}</p>
+</div>
+
+<div>
+<p class="text-gray-500">Email</p>
+<p class="font-semibold">{{user.email}}</p>
+</div>
+
+<div>
+<p class="text-gray-500">Phone</p>
+<p class="font-semibold">{{user.phone}}</p>
+</div>
+
+<div>
+<p class="text-gray-500">Address</p>
+<p class="font-semibold">{{user.address}}</p>
+</div>
+
+</div>
+
+<!-- Request Stats -->
+
+<div class="mt-8 border-t pt-6">
+
+<h3 class="text-xl font-semibold mb-4">
+Service Requests
+</h3>
+
+<div class="flex justify-between items-center bg-gray-100 p-4 rounded-lg">
+
+<p>Total Requests</p>
+
+<p class="text-blue-600 font-bold text-xl">
+{{request_count}}
+</p>
+
+</div>
+
+</div>
+
+<!-- Actions -->
+
+<div class="flex gap-4 mt-6">
+
+<a href="/dashboard"
+class="bg-blue-500 text-white px-4 py-2 rounded-lg">
+Dashboard
+</a>
+
+<a href="{{url_for('log_out')}}"
+class="bg-red-500 text-white px-4 py-2 rounded-lg">
+Logout
+</a>
+
+</div>
+
+</div>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,478 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="bg-gray-50  ">
+  <div class="flex flex-col min-h-[100vh] justify-center items-center">
+<div class="max-w-7xl mx-auto px-6 py-20 grid md:grid-cols-2 gap-10 items-center">
+<div>
+<h1 class="text-5xl font-bold text-gray-900 leading-tight">
+Laptop & Computer
+<span class="text-blue-600">Service Management</span>
+</h1>
+
+<p class="mt-6 text-lg text-gray-600">
+Manage laptop and computer repairs easily. Track service requests,
+monitor technician work, and keep customers updated.
+</p>
+
+<div class="mt-8 flex gap-4">
+
+<a href="#" class="bg-blue-600 text-white px-6 py-3 rounded-lg font-semibold hover:bg-blue-700">
+Get Started
+</a>
+
+<a href="#" class="border border-gray-400 px-6 py-3 rounded-lg font-semibold hover:bg-gray-100">
+Learn More
+</a>
+
+</div>
+
+<div class="flex gap-10 mt-10">
+
+<div>
+<h3 class="text-3xl font-bold text-gray-900">500+</h3>
+<p class="text-gray-500">Devices Repaired</p>
+</div>
+
+<div>
+<h3 class="text-3xl font-bold text-gray-900">120+</h3>
+<p class="text-gray-500">Happy Clients</p>
+</div>
+
+<div>
+<h3 class="text-3xl font-bold text-gray-900">24/7</h3>
+<p class="text-gray-500">Support</p>
+</div>
+
+</div>
+
+</div>
+
+<div>
+<img src="{{url_for('static',filename='images/home.png')}}" class="w-full">
+</div>
+
+</div>
+</div></section>
+<section class="bg-white py-24">
+
+<div class="max-w-7xl mx-auto px-6">
+
+<!-- Title -->
+<div class="text-center mb-16">
+
+<h2 class="text-4xl font-bold text-gray-800">
+Powerful Features for Laptop Service Management
+</h2>
+
+<p class="text-gray-500 mt-4 max-w-2xl mx-auto">
+Our system helps service centers manage repair requests, track devices,
+assign technicians and keep customers updated easily.
+</p>
+
+</div>
+
+<!-- Feature Cards -->
+<div class="grid md:grid-cols-3 gap-10">
+
+<!-- Feature 1 -->
+<div class="group bg-gray-50 p-8 rounded-xl shadow hover:shadow-xl transition">
+
+<div class="w-14 h-14 flex items-center justify-center rounded-lg bg-blue-100 text-blue-600 text-2xl mb-6 group-hover:scale-110 transition">
+💻
+</div>
+
+<h3 class="text-xl font-semibold mb-3">Service Request</h3>
+
+<p class="text-gray-600">
+Customers can easily submit laptop or computer repair requests online.
+</p>
+
+</div>
+
+<!-- Feature 2 -->
+<div class="group bg-gray-50 p-8 rounded-xl shadow hover:shadow-xl transition">
+
+<div class="w-14 h-14 flex items-center justify-center rounded-lg bg-blue-100 text-blue-600 text-2xl mb-6 group-hover:scale-110 transition">
+📊
+</div>
+
+<h3 class="text-xl font-semibold mb-3">Repair Tracking</h3>
+
+<p class="text-gray-600">
+Track repair progress in real time and update customers about service status.
+</p>
+
+</div>
+
+<!-- Feature 3 -->
+<div class="group bg-gray-50 p-8 rounded-xl shadow hover:shadow-xl transition">
+
+<div class="w-14 h-14 flex items-center justify-center rounded-lg bg-blue-100 text-blue-600 text-2xl mb-6 group-hover:scale-110 transition">
+🧑‍🔧
+</div>
+
+<h3 class="text-xl font-semibold mb-3">Technician Assignment</h3>
+
+<p class="text-gray-600">
+Assign repair tasks to technicians and manage their workload efficiently.
+</p>
+
+</div>
+
+<!-- Feature 4 -->
+<div class="group bg-gray-50 p-8 rounded-xl shadow hover:shadow-xl transition">
+
+<div class="w-14 h-14 flex items-center justify-center rounded-lg bg-blue-100 text-blue-600 text-2xl mb-6 group-hover:scale-110 transition">
+📦
+</div>
+
+<h3 class="text-xl font-semibold mb-3">Device History</h3>
+
+<p class="text-gray-600">
+Maintain complete service history for each laptop or computer device.
+</p>
+
+</div>
+
+<!-- Feature 5 -->
+<div class="group bg-gray-50 p-8 rounded-xl shadow hover:shadow-xl transition">
+
+<div class="w-14 h-14 flex items-center justify-center rounded-lg bg-blue-100 text-blue-600 text-2xl mb-6 group-hover:scale-110 transition">
+📩
+</div>
+
+<h3 class="text-xl font-semibold mb-3">Customer Notifications</h3>
+
+<p class="text-gray-600">
+Send automatic email or SMS notifications when repair status changes.
+</p>
+
+</div>
+
+<!-- Feature 6 -->
+<div class="group bg-gray-50 p-8 rounded-xl shadow hover:shadow-xl transition">
+
+<div class="w-14 h-14 flex items-center justify-center rounded-lg bg-blue-100 text-blue-600 text-2xl mb-6 group-hover:scale-110 transition">
+🔒
+</div>
+
+<h3 class="text-xl font-semibold mb-3">Secure Dashboard</h3>
+
+<p class="text-gray-600">
+Admin dashboard with authentication to manage all service operations.
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+<section class="bg-gray-50 py-24">
+
+<div class="max-w-7xl mx-auto px-6">
+
+<!-- Title -->
+<div class="text-center relative mb-16">
+  
+<h2 class="text-4xl font-bold text-gray-800">
+How Our Service Works
+</h2>
+
+<p class="text-gray-500 mt-4">
+Simple and efficient process to repair your laptop or computer.
+</p>
+
+</div>
+
+<!-- Steps -->
+<div class="grid md:grid-cols-4 gap-10 text-center relative">
+
+<!-- Line behind all steps -->
+
+
+<!-- Step 1 -->
+ <div class="hidden md:block absolute top-8 left-[170px]  w-[76%] h-[6px] bg-gradient-to-r from-blue-500 to-blue-700 z-0"></div>
+<div class="relative">
+
+<div class="w-16 h-16 mx-auto flex items-center justify-center rounded-full bg-blue-600 text-white text-2xl font-bold relative z-10">
+1
+</div>
+
+<h3 class="mt-6 text-xl font-semibold">
+Submit Request
+</h3>
+
+<p class="text-gray-600 mt-2">
+Customer submits laptop repair request through the system.
+</p>
+
+</div>
+
+<!-- Step 2 -->
+<div class="relative">
+
+<div class="w-16 h-16 mx-auto flex items-center justify-center rounded-full bg-blue-600 text-white text-2xl font-bold relative z-10">
+2
+</div>
+
+<h3 class="mt-6 text-xl font-semibold">
+Device Inspection
+</h3>
+
+<p class="text-gray-600 mt-2">
+Technician checks the device and identifies the issue.
+</p>
+
+</div>
+
+<!-- Step 3 -->
+<div class="relative">
+
+<div class="w-16 h-16 mx-auto flex items-center justify-center rounded-full bg-blue-600 text-white text-2xl font-bold relative z-10">
+3
+</div>
+
+<h3 class="mt-6 text-xl font-semibold">
+Repair Process
+</h3>
+
+<p class="text-gray-600 mt-2">
+Repair work begins and status is updated in the system.
+</p>
+
+</div>
+
+<!-- Step 4 -->
+<div class="relative">
+
+<div class="w-16 h-16 mx-auto flex items-center justify-center rounded-full bg-blue-600 text-white text-2xl font-bold relative z-10">
+4
+</div>
+
+<h3 class="mt-6 text-xl font-semibold">
+Device Delivered
+</h3>
+
+<p class="text-gray-600 mt-2">
+Customer receives repaired device with service details.
+</p>
+
+</div>
+
+</div>
+
+</section>
+<section class="bg-white py-24">
+
+<div class="max-w-7xl mx-auto px-6">
+
+<!-- Title -->
+<div class="text-center mb-16">
+
+<h2 class="text-4xl font-bold text-gray-800">
+Our Repair Services
+</h2>
+
+<p class="text-gray-500 mt-4">
+Professional laptop and computer repair services for all brands.
+</p>
+
+</div>
+
+<!-- Services Grid -->
+
+<div class="grid md:grid-cols-3 gap-10">
+
+<!-- Service 1 -->
+<div class="bg-gray-50 p-8 rounded-xl shadow hover:shadow-xl transition text-center">
+
+<div class="text-5xl mb-4">🖥️</div>
+
+<h3 class="text-xl font-semibold mb-2">
+Laptop Repair
+</h3>
+
+<p class="text-gray-600">
+Fix hardware and software problems in laptops quickly and efficiently.
+</p>
+
+</div>
+
+<!-- Service 2 -->
+<div class="bg-gray-50 p-8 rounded-xl shadow hover:shadow-xl transition text-center">
+
+<div class="text-5xl mb-4">🧩</div>
+
+<h3 class="text-xl font-semibold mb-2">
+Motherboard Repair
+</h3>
+
+<p class="text-gray-600">
+Advanced motherboard diagnostics and repair services.
+</p>
+
+</div>
+
+<!-- Service 3 -->
+<div class="bg-gray-50 p-8 rounded-xl shadow hover:shadow-xl transition text-center">
+
+<div class="text-5xl mb-4">🖥️</div>
+
+<h3 class="text-xl font-semibold mb-2">
+Screen Replacement
+</h3>
+
+<p class="text-gray-600">
+Replace broken laptop screens with high-quality displays.
+</p>
+
+</div>
+
+<!-- Service 4 -->
+<div class="bg-gray-50 p-8 rounded-xl shadow hover:shadow-xl transition text-center">
+
+<div class="text-5xl mb-4">💾</div>
+
+<h3 class="text-xl font-semibold mb-2">
+Data Recovery
+</h3>
+
+<p class="text-gray-600">
+Recover lost or deleted files from damaged storage devices.
+</p>
+
+</div>
+
+<!-- Service 5 -->
+<div class="bg-gray-50 p-8 rounded-xl shadow hover:shadow-xl transition text-center">
+
+<div class="text-5xl mb-4">⚙️</div>
+
+<h3 class="text-xl font-semibold mb-2">
+OS Installation
+</h3>
+
+<p class="text-gray-600">
+Install Windows, Linux, and drivers with optimized performance.
+</p>
+
+</div>
+
+<!-- Service 6 -->
+<div class="bg-gray-50 p-8 rounded-xl shadow hover:shadow-xl transition text-center">
+
+<div class="text-5xl mb-4">🚀</div>
+
+<h3 class="text-xl font-semibold mb-2">
+Hardware Upgrade
+</h3>
+
+<p class="text-gray-600">
+Upgrade RAM, SSD, and other components for better speed.
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+<section class="bg-gray-50 py-24">
+
+<div class="max-w-7xl mx-auto px-6">
+
+<!-- Title -->
+<div class="text-center mb-16">
+
+<h2 class="text-4xl font-bold text-gray-800">
+What Our Customers Say
+</h2>
+
+<p class="text-gray-500 mt-4">
+Trusted by hundreds of customers for laptop and computer repair services.
+</p>
+
+</div>
+
+<!-- Testimonials -->
+
+<div class="grid md:grid-cols-3 gap-10">
+
+<!-- Testimonial 1 -->
+<div class="bg-white p-8 rounded-xl shadow hover:shadow-lg transition">
+
+<p class="text-gray-600 mb-6">
+⭐⭐⭐⭐⭐ <br>
+Excellent service! My laptop screen was replaced within one day. Very professional team.
+</p>
+
+<div class="flex items-center gap-4">
+
+<div class="w-12 h-12 rounded-full bg-blue-500 text-white flex items-center justify-center font-bold">
+A
+</div>
+
+<div>
+<h4 class="font-semibold">Arjun Kumar</h4>
+<p class="text-gray-500 text-sm">Software Engineer</p>
+</div>
+
+</div>
+
+</div>
+
+<!-- Testimonial 2 -->
+<div class="bg-white p-8 rounded-xl shadow hover:shadow-lg transition">
+
+<p class="text-gray-600 mb-6">
+⭐⭐⭐⭐⭐ <br>
+Great experience. They fixed my motherboard issue and updated me throughout the repair process.
+</p>
+
+<div class="flex items-center gap-4">
+
+<div class="w-12 h-12 rounded-full bg-green-500 text-white flex items-center justify-center font-bold">
+R
+</div>
+
+<div>
+<h4 class="font-semibold">Rahul Sharma</h4>
+<p class="text-gray-500 text-sm">Student</p>
+</div>
+
+</div>
+
+</div>
+
+<!-- Testimonial 3 -->
+<div class="bg-white p-8 rounded-xl shadow hover:shadow-lg transition">
+
+<p class="text-gray-600 mb-6">
+⭐⭐⭐⭐⭐ <br>
+Fast and reliable service. My laptop is working perfectly after their repair.
+</p>
+
+<div class="flex items-center gap-4">
+
+<div class="w-12 h-12 rounded-full bg-purple-500 text-white flex items-center justify-center font-bold">
+S
+</div>
+
+<div>
+<h4 class="font-semibold">Sneha Patel</h4>
+<p class="text-gray-500 text-sm">Designer</p>
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+{% endblock %}

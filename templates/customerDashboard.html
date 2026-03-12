@@ -1,0 +1,101 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="flex min-h-screen mt-[69px] bg-gray-100">
+
+  <!-- Sidebar -->
+  <div class="w-64 bg-blue-700 text-white hidden md:block p-6">
+    <h2 class="text-2xl font-bold mb-8">Service Portal</h2>
+
+    <ul class="space-y-4">
+      <li><a href="#" class="block hover:bg-blue-600 p-2 rounded">Dashboard</a></li>
+      <li><a href="/create/request" class="block hover:bg-blue-600 p-2 rounded">Create Request</a></li>
+      <li><a href="{{url_for('customer_profile')}}" class="block hover:bg-blue-600 p-2 rounded">Profile</a></li>
+      <li>
+      <li><a href="{{url_for('log_out')}}" class="block hover:bg-red-500 p-2 rounded">Logout</a></li>
+    </ul>
+  </div>
+  <!-- Main Content -->
+  <div class="flex-1 p-8">
+    <!-- Welcome -->
+    <h1 class="text-3xl font-bold mb-6">
+      Welcome {{ session.name }}
+    </h1>
+
+    <!-- Cards -->
+    <div class="grid md:grid-cols-3 gap-6 mb-8">
+
+      <div class="bg-white p-6 rounded-xl shadow">
+        <h3 class="text-gray-500">Total Requests</h3>
+        <p class="text-3xl font-bold text-blue-600">{{totalRequests}}</p>
+      </div>
+
+      <div class="bg-white p-6 rounded-xl shadow">
+        <h3 class="text-gray-500">Pending Repairs</h3>
+        <p class="text-3xl font-bold text-orange-500">{{pendingRequests}}</p>
+      </div>
+
+      <div class="bg-white p-6 rounded-xl shadow">
+        <h3 class="text-gray-500">Completed</h3>
+        <p class="text-3xl font-bold text-green-600">{{completedRequest}}</p>
+      </div>
+    </div>
+
+    <!-- Recent Requests Table -->
+    <div class="bg-white rounded-xl shadow p-6">
+
+      <h2 class="text-xl font-semibold mb-4">Recent Service Requests</h2>
+
+      <table class="w-full text-left border-collapse">
+
+        <thead>
+          <tr class="border-b">
+            <th class="py-2">Ticket ID</th>
+            <th>Device</th>
+            <th>Issue</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+
+        <tbody>
+  {% for request in data%}
+
+         <tr class="border-b hover:bg-gray-100 cursor-pointer">
+
+<td class="py-2">
+<a href="{{ url_for('request_detailed', id=request._id) }}">
+{{request.ticketId}}
+</a>
+</td>
+
+<td>
+<a href="{{ url_for('request_detailed', id=request._id) }}">
+{{request.device_type}}
+</a>
+</td>
+
+<td>
+<a href="{{ url_for('request_detailed', id=request._id) }}">
+{{request.issue_category}}
+</a>
+</td>
+
+<td class="text-orange-500">
+<a href="{{ url_for('request_detailed', id=request._id) }}">
+{{request.status}}
+</a>
+</td>
+</tr>
+  {%endfor%}
+        
+        </tbody>
+
+      </table>
+
+    </div>
+
+  </div>
+ 
+</div>
+
+{% endblock %}

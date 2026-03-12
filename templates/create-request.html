@@ -1,0 +1,104 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="flex justify-center items-center min-h-screen bg-gray-100">
+
+<div class="bg-white shadow-xl   mt-[80px] rounded-xl w-full max-w-2xl ">
+<div class="bg-blue-500 text-white rounded-t-xl px-8 ">
+<h2 class="text-2xl font-bold   text-center">
+Create Service Request
+</h2>
+<p class="p-2 text-sm text-center">Describe the issue you are facing with your laptop or computer. Include details such as the problem, when it started, any error messages, and whether the device was damaged or dropped.</p>
+</div>
+<form method="POST" enctype="multipart/form-data" class="space-y-6 px-8">
+
+<!-- Device Type -->
+<div >
+<label class="block text-gray-600 mb-1">Device Type</label>
+<select name="device_type" required class="w-full border p-2 rounded">
+<option value="">Select Device</option>
+<option>Laptop</option>
+<option>Desktop</option>
+</select>
+</div>
+
+<!-- Brand -->
+<div>
+<label class="block text-gray-600 mb-1">Brand</label>
+<input type="text" name="brand" required
+class="w-full border p-2 rounded" placeholder="Dell / HP / Lenovo">
+</div>
+
+<!-- Model -->
+<div>
+<label class="block text-gray-600 mb-1">Model Number</label>
+<input type="text" name="model"
+class="w-full border p-2 rounded" placeholder="Inspiron 15">
+</div>
+
+<!-- Issue Category -->
+<div>
+<label class="block text-gray-600 mb-1">Issue Category</label>
+<select name="issue_category" required class="w-full border p-2 rounded">
+<option value="">Select Issue</option>
+<option>Screen Problem</option>
+<option>Battery Issue</option>
+<option>Keyboard Issue</option>
+<option>Software Issue</option>
+<option>Not Turning On</option>
+<option>Slow Performance</option>
+<option>Other</option>
+</select>
+</div>
+
+<!-- Problem Description -->
+<div>
+<label class="block text-gray-600 mb-1">Problem Description</label>
+<textarea name="description" rows="3"
+class="w-full border p-2 rounded"
+placeholder="Explain the problem"></textarea>
+</div>
+
+<!-- Service Type -->
+<div>
+<label class="block text-gray-600 mb-1">Service Type</label>
+<select name="service_type" class="w-full border p-2 rounded">
+<option>Home Service</option>
+<option>Service Center</option>
+</select>
+</div>
+<!-- images upload -->
+ <div>
+<label class="block text-gray-600 mb-1">Issues images</label>
+<input id="image" onchange="change(event)" type="file" name="images" 
+class="w-full border p-2 rounded"  multiple >
+</div>
+<div id="images" class="grid grid-cols-3 gap-4 overflow-y-auto p-2  rounded">
+</div>
+<!-- Submit Button -->
+<button type="submit"
+class="w-full bg-blue-600 text-white py-3 rounded-lg hover:bg-blue-700 transition">
+Submit Request
+</button>
+
+</form>
+<script>
+  const container= document.getElementById('images')
+  function change(e){
+   for( i of e.target.files){
+    if(!(i.type==="image/png"||i.type==="image/jpg" || i.type==="image/jpeg")){
+      return alert("please select image png ,jpg ,jpeg format")
+    }
+     let url= URL.createObjectURL(i)
+     let img= document.createElement('img');
+     img.src=url
+     img.style.borderRadius="10px"
+     img.width=100
+     container.appendChild(img)
+   }
+  }
+</script>
+</div>
+</div>
+
+{% endblock %}

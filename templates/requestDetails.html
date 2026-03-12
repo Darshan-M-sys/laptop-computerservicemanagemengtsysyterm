@@ -1,0 +1,117 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="min-h-screen bg-gray-100 flex justify-center p-10">
+
+<div class="bg-white shadow-xl rounded-xl w-full max-w-4xl p-8">
+
+<h2 class="text-2xl font-bold mb-6 text-center text-blue-600">
+Service Request Details
+</h2>
+
+<!-- Ticket Info -->
+<div class="grid grid-cols-2 gap-4 mb-6">
+
+<div>
+<p class="font-semibold">Ticket ID</p>
+<p class="text-gray-600">{{data.ticketId}}</p>
+</div>
+
+<div>
+<p class="font-semibold">Status</p>
+<p class="text-yellow-600 font-semibold">{{data.status}}</p>
+</div>
+
+</div>
+
+<!-- User Info -->
+<h3 class="text-xl font-semibold border-b pb-2 mb-4">Customer Info</h3>
+
+<div class="grid grid-cols-2 gap-4 mb-6">
+
+<div>
+<p class="font-semibold">Name</p>
+<p>{{data.name}}</p>
+</div>
+
+<div>
+<p class="font-semibold">Email</p>
+<p>{{data.email}}</p>
+</div>
+
+<div>
+<p class="font-semibold">Phone</p>
+<p>{{data.phone}}</p>
+</div>
+
+<div>
+<p class="font-semibold">Address</p>
+<p>{{data.address}}</p>
+</div>
+
+</div>
+
+<!-- Device Info -->
+
+<h3 class="text-xl font-semibold border-b pb-2 mb-4">Device Information</h3>
+
+<div class="grid grid-cols-2 gap-4 mb-6">
+
+<div>
+<p class="font-semibold">Device Type</p>
+<p>{{data.device_type}}</p>
+</div>
+
+<div>
+<p class="font-semibold">Brand</p>
+<p>{{data.brand}}</p>
+</div>
+
+<div>
+<p class="font-semibold">Model</p>
+<p>{{data.model}}</p>
+</div>
+
+<div>
+<p class="font-semibold">Issue Category</p>
+<p>{{data.issue_category}}</p>
+</div>
+
+<div>
+<p class="font-semibold">Service Type</p>
+<p>{{data.service_type}}</p>
+</div>
+
+</div>
+
+<!-- Description -->
+
+<h3 class="text-xl font-semibold border-b pb-2 mb-4">Issue Description</h3>
+
+<p class="text-gray-700 mb-6">
+{{data.description}}
+</p>
+
+<!-- Images -->
+
+<h3 class="text-xl font-semibold border-b pb-2 mb-4">Uploaded Images</h3>
+
+<div class="grid grid-cols-3 gap-4">
+
+{% for img in data.images %}
+
+<img src="{{url_for('static',filename='uploads/'+img)}}"
+class="rounded-lg shadow h-32 object-cover">
+
+{% endfor %}
+</div>
+<div class="flex justify-end">
+<a href="{{ url_for('delete_request',id=data._id) }}">
+    <button class="p-2 bg-red-500 rounded-lg text-white">Delete</button>
+</a>
+</div>
+</div>
+
+</div>
+
+{% endblock %}
